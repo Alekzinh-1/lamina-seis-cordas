@@ -18,7 +18,7 @@ const Arena={jogo:null,cena:null,pronta:false,tAnim:0,paraAte:0,lentoAte:0,
       create(){self.cena=this;self.montar(this);self.pronta=true;if(self.aoPronto){const f=self.aoPronto;self.aoPronto=null;f();}}
       update(){self.quadro(this);}
     }
-    this.jogo=new Phaser.Game({type:Phaser.AUTO,parent:'luta-jogo',width:W_ARENA,height:H_ARENA,pixelArt:true,roundPixels:true,backgroundColor:'#120e16',
+    this.jogo=new Phaser.Game({type:Phaser.AUTO,parent:'luta-jogo',width:W_ARENA,height:H_ARENA,pixelArt:true,roundPixels:true,backgroundColor:'#120e16',transparent:typeof MODO_PIXEL!=='undefined',
       scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_HORIZONTALLY},audio:{noAudio:true},banner:false,scene:[CenaArena]});
   },
   quando(f){if(this.pronta)f();else this.aoPronto=f;},
