@@ -18,6 +18,8 @@ self.addEventListener('activate',e=>{
 self.addEventListener('fetch',e=>{
   const r=e.request;
   if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  // o protótipo em pixel art muda à parte e é pesado: sempre vem da rede, sem ficar guardado
+  if(new URL(r.url).pathname.endsWith('prototipo-pixel.html'))return;
   e.respondWith(caches.open(CACHE).then(c=>c.match(r,{ignoreSearch:true}).then(g=>g||fetch(r).then(resp=>{
     if(resp.ok&&resp.type==='basic')c.put(r,resp.clone());
     return resp;
