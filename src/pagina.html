@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1520">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lâmina">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>A Lâmina de Seis Cordas: luta no ritmo para aprender guitarra</title>
+<style>
+{{inclui estilo.css}}
+</style>
+</head>
+<body>
+
+<!-- ============ TÍTULO ============ -->
+<section id="titulo" class="screen ativa">
+  <div class="heroi">
+    <div class="heroi-cordas" id="heroi-cordas">
+      <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" id="heroi-svg"></svg>
+      <h1 class="marca">A Lâmina de<span class="l2">Seis Cordas</span></h1>
+    </div>
+    <p class="sub">Um jogo de luta sombrio, no ritmo da música, para aprender guitarra do zero. Cada nota certa é um golpe contra o silêncio.</p>
+    <div class="linha-botoes">
+      <button class="btn primario" id="t-comecar">Começar a jornada</button>
+      <button class="btn" id="t-ajustes">Ajustes</button>
+    </div>
+    <p class="dica-cordas">Arraste o dedo ou o mouse pelas cordas do título para tocá-las. Serve para violão ou guitarra. Sem instrumento, você toca clicando no braço da tela.</p>
+  </div>
+</section>
+
+<!-- ============ MAPA ============ -->
+<section id="mapa" class="screen">
+  <div class="pagina">
+    <div class="cabeca">
+      <div>
+        <h2>O caminho até o Rei Silente</h2>
+      </div>
+      <div class="ficha" id="ficha"></div>
+    </div>
+    <div class="ferramentas" style="margin-bottom:1.4rem">
+      <button class="btn" id="m-fogueira">Fogueira</button>
+      <button class="btn" id="m-afinador">Afinador</button>
+      <button class="btn" id="m-grimorio">Grimório</button>
+      <button class="btn" id="m-ajustes">Ajustes</button>
+      <button class="btn" id="m-titulo">Tela inicial</button>
+    </div>
+    <ol class="caminho" id="caminho"></ol>
+  </div>
+</section>
+
+<!-- ============ LIÇÃO ============ -->
+<section id="licao" class="screen">
+  <div class="licao">
+    <div class="licao-topo">
+      <span id="l-cap"></span>
+      <button class="btn mini" id="l-mapa">Voltar ao mapa</button>
+    </div>
+    <div class="texto">
+      <h2 id="l-titulo"></h2>
+      <div id="l-corpo"></div>
+    </div>
+    <div class="widget" id="l-widget"></div>
+    <div class="licao-nav">
+      <button class="btn" id="l-voltar">Página anterior</button>
+      <span id="l-pag" style="color:var(--osso-2)"></span>
+      <button class="btn primario" id="l-avancar">Continuar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BATALHA ============ -->
+<section id="batalha" class="screen">
+  <div class="b-topo">
+    <span class="cap-nome" id="b-cap"></span>
+    <span id="b-luta"></span>
+    <span id="b-nivel" style="color:var(--osso-2)"></span>
+    <button class="btn mini" id="b-pausa">Pausar (Esc)</button>
+  </div>
+  <div class="luta-jogo" id="luta-jogo" role="img" aria-label="Arena da luta: barras de vida em cima, lutadores no meio e a tablatura correndo embaixo até a linha dourada."></div>
+  <div class="b-painel">
+    <div>
+      <p id="b-prompt"></p>
+      <p id="b-sub"></p>
+      <div id="b-visual"></div>
+      <p id="b-retorno" aria-live="polite"></p>
+    </div>
+    <div class="ouvido" id="ouvido">
+      <div class="titulo-ouv">Ouvido da lâmina</div>
+      <div id="ouv-off">
+        <p style="margin:.2rem 0 .5rem">Microfone desligado. Toque clicando no braço abaixo.</p>
+        <button class="btn mini" id="ouv-ligar">Ativar microfone</button>
+      </div>
+      <div id="ouv-on" hidden>
+        <div class="medidor" title="Volume captado. A marca é o limite do silêncio."><i id="ouv-nivel"></i><b></b></div>
+        <div>Nota ouvida: <span class="nota-ouv" id="ouv-nota">nenhuma</span></div>
+        <div id="ouv-acorde" style="margin-top:.2rem"></div>
+      </div>
+    </div>
+  </div>
+  <div class="b-controles">
+    <button class="btn mini poder" id="b-possessao" disabled title="Com metade da barra ou mais: dano e pontos em dobro por alguns tempos">Possessão (E)</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="btn mini" id="b-dica">Dica (H)</button>
+    <button class="btn mini tec" id="b-forte" aria-pressed="false" title="O próximo toque sai com acento, o sinal &gt;. Também vale segurar Shift ao clicar.">Forte (F)</button>
+    <button class="btn mini tec" id="b-abafar" aria-pressed="false" title="O próximo toque sai abafado, o sinal PM. Também vale o botão direito ou Alt + clique.">Abafar (A)</button>
+    <button class="btn mini primario" id="b-palhetar" hidden>Palhetar (Espaço)</button>
+    <button class="btn mini" id="b-limpar" hidden>Soltar os dedos</button>
+    <span class="ajuda-forma" id="b-ajuda-forma" hidden>Toque nas casas para posicionar os dedos. À esquerda da pestana você alterna entre corda solta e abafada (X).</span>
+  </div>
+  <div class="b-braco"><div class="braco-box" id="b-braco"></div></div>
+</section>
+
+<!-- ============ AFINADOR ============ -->
+<section id="afinador" class="screen">
+  <div class="pagina">
+    <div class="cabeca">
+      <h2>Afinador</h2>
+      <button class="btn" id="af-voltar">Voltar</button>
+    </div>
+    <div class="afinador">
+      <div class="mostrador">
+        <svg viewBox="0 0 400 230" aria-hidden="true" id="af-svg"></svg>
+        <div class="nota-af" id="af-nota">–</div>
+        <div class="estado" id="af-estado" aria-live="polite"></div>
+      </div>
+      <div>
+        <p style="color:var(--osso-2);margin-top:0">Escolha a corda para ouvir a nota de referência. Com o microfone ligado, o ponteiro mostra se a corda está grave ou aguda. No modo automático, o afinador descobre sozinho qual corda você está tocando.</p>
+        <div class="cordas-af" id="af-cordas"></div>
+        <div class="linha-botoes" style="margin-top:1rem">
+          <button class="btn" id="af-auto" aria-pressed="true">Automático</button>
+          <button class="btn" id="af-mic">Ativar microfone</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOGUEIRA ============ -->
+<section id="fogueira" class="screen">
+  <div class="pagina">
+    <div class="cabeca">
+      <h2>A fogueira de Orfeia</h2>
+      <button class="btn" id="f-voltar">Voltar ao mapa</button>
+    </div>
+    <div class="fog-topo">
+      <div class="fogo" aria-hidden="true"><b></b><b></b><i></i><i></i><i></i></div>
+      <div id="f-resumo"></div>
+    </div>
+    <div id="f-conteudo"></div>
+  </div>
+</section>
+
+<!-- ============ EXERCÍCIO (lição curta) ============ -->
+<section id="exercicio" class="screen">
+  <div class="ex">
+    <div class="ex-topo">
+      <button class="btn mini" id="x-sair">Sair da lição</button>
+      <div class="ex-titulo" id="x-titulo"></div>
+      <div class="ex-vidas" id="x-vidas" role="img"></div>
+    </div>
+    <div class="ex-cena"><canvas id="x-cena" width="640" height="150" aria-hidden="true"></canvas></div>
+    <div class="ex-corpo">
+      <p class="ex-tipo" id="x-tipo"></p>
+      <h2 id="x-pergunta"></h2>
+      <div id="x-area"></div>
+    </div>
+    <div class="ex-rodape" id="x-rodape">
+      <div class="ex-msg" id="x-msg" aria-live="polite"></div>
+      <div class="linha-botoes ex-acoes">
+        <button class="btn" id="x-pular" hidden>Agora não dá para tocar</button>
+        <button class="btn primario" id="x-verificar">Verificar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRIMÓRIO ============ -->
+<section id="grimorio" class="screen">
+  <div class="pagina">
+    <div class="cabeca">
+      <h2>Grimório</h2>
+      <button class="btn" id="g-voltar">Voltar ao mapa</button>
+    </div>
+    <p style="color:var(--osso-2);margin-top:0;max-width:42em">Tudo o que você já aprendeu fica guardado aqui para consulta. Novas páginas aparecem conforme você avança.</p>
+    <div id="g-conteudo"></div>
+  </div>
+</section>
+
+<!-- ============ AJUSTES ============ -->
+<section id="ajustes" class="screen">
+  <div class="pagina">
+    <div class="cabeca">
+      <h2>Ajustes</h2>
+      <button class="btn" id="a-voltar">Voltar</button>
+    </div>
+    <div class="bloco">
+      <h3>Como você toca</h3>
+      <label class="opcao"><input type="radio" name="entrada" value="mic"> <span>Com meu violão ou guitarra. O jogo escuta pelo microfone.</span></label>
+      <label class="opcao"><input type="radio" name="entrada" value="clique"> <span>Clicando no braço da tela, sem instrumento.</span></label>
+      <p>Mesmo com o microfone ligado, os cliques no braço continuam valendo.</p>
+    </div>
+    <div class="bloco">
+      <h3>Microfone</h3>
+      <p>Para notas soltas a detecção é precisa. Para acordes ela é aproximada: toque todas as cordas com firmeza e deixe soar. Use fones de ouvido para o jogo não ouvir o próprio som.</p>
+      <div class="linha-botoes">
+        <button class="btn" id="a-mic">Ativar microfone</button>
+        <button class="btn" id="a-calibrar">Calibrar o silêncio</button>
+      </div>
+      <div style="max-width:320px;margin-top:.8rem">
+        <div class="medidor"><i id="a-nivel"></i><b></b></div>
+        <div style="color:var(--osso-2)">Nota ouvida: <span id="a-nota" style="color:var(--osso)">nenhuma</span></div>
+        <div style="color:var(--osso-2);font-size:.9rem" id="a-custo"></div>
+      </div>
+      <label class="opcao" style="margin-top:1rem"><input type="checkbox" id="a-oitava"> <span>Aceitar a mesma nota uma oitava acima ou abaixo. Recomendado: o microfone às vezes confunde oitavas.</span></label>
+      <label class="opcao" style="margin-top:.6rem"><input type="checkbox" id="a-fones"> <span>Estou de fones de ouvido. Com fones, a banda toca completa nas lutas e você pode aparar os golpes do inimigo também pelo microfone. Sem fones, o microfone ouviria a música do jogo como se fosse você.</span></label>
+    </div>
+    <div class="bloco">
+      <h3>Atraso do microfone</h3>
+      <p>Entre a corda vibrar e o jogo ouvir passam alguns milissegundos. Nas lutas, o jogo desconta esse atraso para julgar se você tocou no tempo. Meça uma vez, de preferência com fones de ouvido.</p>
+      <div class="linha-botoes">
+        <button class="btn" id="a-latencia">Medir o atraso</button>
+        <span id="a-latencia-txt" style="color:var(--osso-2)"></span>
+      </div>
+    </div>
+    <div class="bloco">
+      <h3>Volume dos sons do jogo</h3>
+      <input type="range" min="0" max="1" step="0.05" id="a-vol" aria-label="Volume">
+    </div>
+    <div class="bloco">
+      <h3>Progresso</h3>
+      <p>O progresso fica salvo neste navegador.</p>
+      <button class="btn perigo" id="a-apagar">Apagar todo o progresso</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODAL ============ -->
+<div id="modal" hidden>
+  <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <h2 id="modal-titulo"></h2>
+    <div id="modal-corpo"></div>
+    <div class="linha-botoes" id="modal-botoes"></div>
+  </div>
+</div>
+
+<script>
+/* Phaser 4.2.1, Copyright (c) Phaser Studio Inc., licença MIT (https://phaser.io). Embutido para funcionar sem internet. */
+{{inclui bibliotecas/phaser-4.2.1.min.js}}
+</script>
+<!-- TensorFlow.js 4.22 (Apache 2.0) e o modelo Basic Pitch (Spotify, Apache 2.0), guardados como texto -->
+<script type="text/plain" id="tfjs-codigo">{{inclui bibliotecas/tfjs-4.22.min.js}}</script>
+<script type="text/plain" id="bp-modelo">{{inclui bibliotecas/basic-pitch/modelo.json}}
+{{base64 bibliotecas/basic-pitch/pesos.bin}}</script>
+<script>
+{{inclui js/base.js}}
+{{inclui js/teoria.js}}
+{{inclui js/salvamento.js}}
+{{inclui js/som.js}}
+{{inclui js/microfone.js}}
+{{inclui js/braco.js}}
+{{inclui js/personagens.js}}
+{{inclui js/musica.js}}
+{{inclui js/lutadores.js}}
+{{inclui js/imagens.js}}
+{{inclui js/arena.js}}
+{{inclui js/capitulos.js}}
+{{inclui js/telas.js}}
+{{inclui js/luta-musica.js}}
+{{inclui js/efeitos-sonoros.js}}
+{{inclui js/luta.js}}
+{{inclui js/afinador.js}}
+{{inclui js/orfeia.js}}
+{{inclui js/licoes.js}}
+{{inclui js/mapa.js}}
+{{inclui js/fogueira-e-ajustes.js}}
+{{inclui js/inicio.js}}
+{{inclui js/aplicativo.js}}
+</script>
+</body>
+</html>

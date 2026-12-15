@@ -1,0 +1,326 @@
+:root{
+  --noite:#1a1520; --pedra:#241e28; --pedra-2:#30283a; --osso:#e4d9c0; --osso-2:#ab9f8b; --osso-3:#6f6658;
+  --brasa:#e9a13b; --brasa-2:#ffcf7a; --sangue:#a3302a; --sangue-2:#e0574d; --verdete:#76a893;
+  --neon:#5fe6ff; --neon-2:#ff4fd8;
+  --linha:rgba(228,217,192,.13);
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",P052,Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--noite);color:var(--osso);font-family:var(--serif)}
+body{font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--brasa-2)}
+:focus-visible{outline:2px solid var(--brasa-2);outline-offset:2px}
+.screen{display:none;min-height:100vh}
+.screen.ativa{display:block}
+[hidden]{display:none !important}
+
+.btn{background:transparent;border:1px solid var(--osso-3);color:var(--osso);padding:.5rem 1.05rem;border-radius:3px;cursor:pointer;line-height:1.3}
+.btn:hover:not(:disabled){border-color:var(--osso-2);background:rgba(228,217,192,.04)}
+.btn.primario{background:var(--brasa);border-color:var(--brasa);color:#1d1307;font-weight:bold}
+.btn.primario:hover:not(:disabled){background:var(--brasa-2);border-color:var(--brasa-2)}
+.btn.perigo{border-color:var(--sangue);color:#f0a59f}
+.btn:disabled{opacity:.38;cursor:default}
+.btn.mini{padding:.3rem .7rem;font-size:.9rem}
+.linha-botoes{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+
+/* ---------- título ---------- */
+#titulo{position:relative;overflow:hidden;display:none;align-items:center}
+#titulo.ativa{display:flex}
+.heroi{position:relative;width:min(1080px,92vw);margin:0 auto;padding:12vh 0 8vh}
+.heroi-cordas{position:relative;margin:0 -4vw;padding:0 4vw;touch-action:none}
+.heroi-cordas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.heroi-cordas line{stroke:#8c826f;stroke-width:1.3;vector-effect:non-scaling-stroke;transform-box:fill-box}
+.heroi-cordas line.vibra{animation:vibra .7s linear;stroke:var(--brasa-2)}
+h1.marca{position:relative;margin:0;font-weight:normal;font-variant:small-caps;letter-spacing:.015em;
+  font-size:clamp(2.7rem,8.4vw,6.6rem);line-height:.98;text-shadow:0 0 18px #1a1520,0 0 4px #1a1520;pointer-events:none}
+.marca .l2{display:block;padding-left:.9em}
+.heroi p.sub{font-size:clamp(1.1rem,2.2vw,1.4rem);font-style:italic;color:var(--osso-2);max-width:34em;margin:1.6rem 0 2rem}
+.heroi .dica-cordas{font-size:.92rem;color:var(--osso-3);margin-top:2.2rem;max-width:40em}
+@keyframes vibra{0%{transform:translateY(0)}8%{transform:translateY(-3px)}18%{transform:translateY(2.6px)}30%{transform:translateY(-2px)}44%{transform:translateY(1.3px)}60%{transform:translateY(-.7px)}80%{transform:translateY(.3px)}100%{transform:translateY(0)}}
+
+/* ---------- mapa ---------- */
+.pagina{width:min(980px,94vw);margin:0 auto;padding:2rem 0 4rem}
+.cabeca{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--linha);padding-bottom:1.2rem;margin-bottom:1.6rem}
+.cabeca h2{margin:0;font-weight:normal;font-size:2.2rem;line-height:1.1}
+.ficha{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;color:var(--osso-2)}
+.ficha b{color:var(--osso);font-weight:normal;font-size:1.3rem}
+.barra-xp{width:150px;height:6px;background:var(--pedra-2);border-radius:3px;overflow:hidden}
+.barra-xp i{display:block;height:100%;background:var(--brasa)}
+ol.caminho{list-style:none;margin:0;padding:0;position:relative}
+ol.caminho::before{content:"";position:absolute;left:1.55rem;top:1rem;bottom:1rem;width:2px;background:linear-gradient(var(--brasa),var(--sangue) 60%,var(--pedra-2))}
+.cap{position:relative;display:grid;grid-template-columns:3.2rem 1fr auto;gap:1.1rem;align-items:center;padding:1rem 0}
+.cap .num{position:relative;z-index:1;width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;background:var(--noite);border:2px solid var(--brasa);font-size:1.35rem;font-variant-numeric:oldstyle-nums}
+.cap.bloq .num{border-color:var(--osso-3);color:var(--osso-3)}
+.cap.feito .num{background:var(--brasa);color:#1d1307}
+.cap h3{margin:0;font-weight:normal;font-size:1.35rem;line-height:1.25}
+.cap p{margin:.15rem 0 0;color:var(--osso-2);font-size:.98rem}
+.cap.bloq h3,.cap.bloq p{color:var(--osso-3)}
+.estrelas{color:var(--brasa);letter-spacing:.12em;font-size:1.05rem}
+.estrelas .apagada{color:var(--osso-3)}
+.ferramentas{display:flex;gap:.6rem;flex-wrap:wrap}
+
+/* ---------- lição ---------- */
+.licao{width:min(1000px,94vw);margin:0 auto;padding:1.6rem 0 3rem}
+.licao-topo{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:var(--osso-2);font-size:.95rem;margin-bottom:2rem}
+.texto{max-width:40em}
+.texto h2{font-weight:normal;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 1rem}
+.texto p,.texto li{font-size:1.08rem;line-height:1.68}
+.texto ul{padding-left:1.2rem}
+.texto li{margin:.35rem 0}
+.texto b,.texto strong{color:var(--brasa-2);font-weight:normal}
+.texto em{color:var(--osso)}
+.nota-lateral{color:var(--osso-2);font-size:.98rem !important}
+.widget{margin:1.6rem 0}
+.legenda{color:var(--osso-2);font-size:.95rem;margin:.5rem 0 0;min-height:1.6em}
+.licao-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--linha);padding-top:1.2rem;margin-top:2rem}
+.tabela-notas{border-collapse:collapse;font-size:1.05rem}
+.tabela-notas td,.tabela-notas th{border:1px solid var(--linha);padding:.35rem .8rem;text-align:center;font-weight:normal}
+.tabela-notas th{color:var(--osso-2);text-align:left}
+.cartas{display:flex;flex-wrap:wrap;gap:1rem}
+.carta{background:var(--pedra);border:1px solid var(--linha);border-radius:4px;padding:.6rem .8rem .8rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.carta .nome{color:var(--osso-2);font-size:.92rem}
+.carta.trancada{opacity:.4}
+
+/* ---------- braço ---------- */
+.braco-box{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:.3rem}
+svg.braco{display:block;width:100%;min-width:720px;user-select:none;-webkit-user-select:none}
+.madeira{fill:#2c201a}
+.traste{stroke:#90877a;stroke-width:2.4}
+.pestana-b{fill:#dacfb5}
+.marcador{fill:#47382e}
+.corda{stroke:#cdbf9e;transform-box:fill-box}
+.corda.vibra{animation:vibra .6s linear;stroke:var(--brasa-2)}
+.rot-corda{fill:var(--osso-2);font-size:14px;dominant-baseline:central}
+.num-casa{fill:var(--osso-3);font-size:12px;text-anchor:middle}
+.celula{fill:transparent;cursor:pointer}
+.celula:hover{fill:rgba(233,161,59,.12)}
+.marcas,.forma,.flash{pointer-events:none}
+.mk circle{fill:rgba(233,161,59,.2);stroke:var(--brasa);stroke-width:2}
+.mk text,.du text{font-size:12px;text-anchor:middle;dominant-baseline:central;fill:var(--brasa-2)}
+.mk.raiz circle{fill:rgba(163,48,42,.5);stroke:var(--sangue-2)}
+.mk.raiz text{fill:#ffd9d4}
+.mk.solta circle,.mk.muda circle{fill:none;stroke-dasharray:3 3}
+.mk.dom0 circle{fill:rgba(163,48,42,.55);stroke:var(--sangue-2)}
+.mk.dom0 text{fill:#ffd9d4}
+.mk.dom2 circle{fill:rgba(118,168,147,.3);stroke:var(--verdete)}
+.mk.dom2 text{fill:#d6efe5}
+.chips-dom{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--brasa);border-radius:3px;padding:.2rem .6rem;color:var(--osso-2)}
+.chip b{color:var(--osso);font-weight:normal;font-size:1.1em}
+.chip.dom0{border-color:var(--sangue-2)}
+.chip.dom2{border-color:var(--verdete)}
+.cap.arena .num{border-style:dashed;font-size:1.6rem}
+.du circle{fill:var(--brasa);stroke:#ffe2a8;stroke-width:1.5}
+.du text{fill:#1d1307;font-weight:bold}
+.du.x text{fill:var(--sangue-2);font-size:18px}
+.du.o text{fill:var(--osso-3);font-size:14px}
+.anel{fill:none;stroke-width:3;animation:anel .6s ease-out forwards}
+.anel.bom{stroke:var(--brasa-2)}
+.anel.mau{stroke:var(--sangue-2)}
+@keyframes anel{from{opacity:1;r:10}to{opacity:0;r:26}}
+
+/* ---------- diagramas e tab ---------- */
+svg.diag text{fill:var(--osso);text-anchor:middle;dominant-baseline:central}
+svg.diag .t{font-size:17px}
+svg.diag line{stroke:var(--osso-2)}
+svg.diag .dd{fill:var(--brasa)}
+svg.diag .dt{fill:#1d1307;font-size:11px;font-weight:bold}
+svg.diag .xo{font-size:12px;fill:var(--osso-2)}
+svg.tab{display:block;max-width:100%;height:auto}
+svg.tab line{stroke:var(--osso-3)}
+svg.tab .le{fill:var(--osso-3);font-size:13px;dominant-baseline:central;text-anchor:middle}
+svg.tab .n rect{fill:var(--noite)}
+svg.tab .n text{fill:var(--osso);font-size:15px;text-anchor:middle;dominant-baseline:central}
+svg.tab .n.feito text{fill:var(--verdete)}
+svg.tab .n.atual rect{fill:var(--brasa)}
+svg.tab .n.atual text{fill:#1d1307;font-weight:bold}
+.fila-acordes{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 .6rem}
+.fila-acordes span{min-width:3.2rem;text-align:center;padding:.3rem .6rem;border:1px solid var(--osso-3);border-radius:3px;font-size:1.25rem}
+.fila-acordes .feito{border-color:var(--verdete);color:var(--verdete)}
+.fila-acordes .falhou{border-color:var(--sangue);color:var(--sangue-2);text-decoration:line-through}
+.fila-acordes .atual{background:var(--brasa);border-color:var(--brasa);color:#1d1307}
+.nome-grande{font-size:3.2rem;line-height:1}
+.pontos{display:flex;gap:.5rem;margin:.4rem 0}
+.pontos i{width:14px;height:14px;border-radius:50%;border:1px solid var(--osso-3)}
+.pontos i.on{background:var(--brasa);border-color:var(--brasa)}
+.pontos i.on.um{background:var(--brasa-2);box-shadow:0 0 8px var(--brasa)}
+.pontos.preparo i.on{background:var(--osso-2);border-color:var(--osso-2);box-shadow:none}
+
+/* ---------- batalha ---------- */
+.b-topo{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;padding:.55rem 1rem;border-bottom:1px solid var(--linha);font-size:.95rem}
+.b-topo .cap-nome{color:var(--osso-2);margin-right:auto}
+/* arena de fliperama (Phaser): 16:9, cabe na tela junto com o braço */
+.luta-jogo{width:min(100%,max(480px,calc((100vh - 400px)*1.778)));aspect-ratio:16/9;margin:0 auto;background:#120e16;overflow:hidden;image-rendering:pixelated}
+.luta-jogo canvas{display:block}
+.b-painel{display:grid;grid-template-columns:1fr 250px;gap:1rem 1.6rem;padding:.9rem 1rem .4rem;align-items:start}
+#b-prompt{font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;margin:0}
+#b-sub{color:var(--osso-2);margin:.25rem 0 .5rem}
+#b-visual{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+#b-retorno{min-height:1.6em;margin:.3rem 0 0;font-style:italic}
+#b-retorno.bom{color:var(--verdete)}
+#b-retorno.mau{color:#f0a59f}
+.ouvido{border-left:1px solid var(--linha);padding-left:1rem;font-size:.93rem;color:var(--osso-2)}
+.ouvido .titulo-ouv{color:var(--osso);margin-bottom:.3rem}
+.medidor{position:relative;height:8px;background:var(--pedra-2);border-radius:4px;overflow:hidden;margin:.35rem 0}
+.medidor i{display:block;height:100%;width:0;background:var(--verdete)}
+.medidor b{position:absolute;top:0;bottom:0;left:12.5%;width:2px;background:var(--osso-3)}
+.ouvido .nota-ouv{font-size:1.35rem;color:var(--osso)}
+.b-controles{display:flex;flex-wrap:wrap;gap:.5rem;padding:.3rem 1rem .6rem;align-items:center}
+.b-controles .ajuda-forma{color:var(--osso-3);font-size:.88rem}
+.b-braco{padding:0 1rem 1.4rem}
+
+/* ---------- afinador ---------- */
+.afinador{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.mostrador{text-align:center}
+.mostrador svg{width:100%;max-width:420px}
+.mostrador .nota-af{font-size:3.4rem;line-height:1;margin-top:-.4rem}
+.mostrador .estado{min-height:3.2em;color:var(--osso-2);margin-top:.6rem}
+.mostrador .estado.ok{color:var(--verdete)}
+.cordas-af{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.cordas-af button{display:flex;flex-direction:column;align-items:center;padding:.6rem .4rem}
+.cordas-af button big{font-size:1.6rem;line-height:1.1}
+.cordas-af button small{color:var(--osso-2);font-size:.85rem}
+.cordas-af button[aria-pressed="true"]{border-color:var(--brasa);background:rgba(233,161,59,.1)}
+
+/* ---------- ajustes e grimório ---------- */
+.bloco{border-top:1px solid var(--linha);padding:1.3rem 0}
+.bloco h3{margin:0 0 .6rem;font-weight:normal;font-size:1.3rem}
+.bloco p{color:var(--osso-2);max-width:42em;margin:.3rem 0 .8rem}
+.opcao{display:flex;gap:.6rem;align-items:flex-start;margin:.45rem 0;cursor:pointer}
+.opcao input{margin-top:.35rem;accent-color:var(--brasa)}
+input[type=range]{accent-color:var(--brasa);width:min(320px,80vw)}
+
+/* ---------- modal ---------- */
+#modal{position:fixed;inset:0;background:rgba(8,6,10,.78);display:grid;place-items:center;z-index:50;padding:1rem}
+.modal-caixa{background:var(--pedra);border:1px solid rgba(233,161,59,.35);box-shadow:0 0 0 4px var(--pedra),0 0 0 5px rgba(228,217,192,.08),0 20px 60px rgba(0,0,0,.6);border-radius:4px;max-width:560px;width:100%;padding:1.6rem 1.7rem 1.4rem;max-height:90vh;overflow:auto}
+.modal-caixa h2{margin:0 0 .7rem;font-weight:normal;font-size:1.9rem;line-height:1.15}
+#modal-corpo p{margin:.5rem 0}
+#modal-corpo .estrelas{font-size:2rem}
+#modal-botoes{margin-top:1.3rem}
+
+/* ---------- fogueira e implantes ---------- */
+.fog-topo{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center;margin-bottom:1rem}
+.fogo{position:relative;width:96px;height:120px}
+.fogo i{position:absolute;left:50%;bottom:14px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;transform:translateX(-50%);filter:blur(1px);animation:chama 1.1s ease-in-out infinite alternate}
+.fogo i:nth-of-type(1){width:64px;height:84px;background:radial-gradient(ellipse at 50% 80%,#ffcf7a,#e9a13b 40%,rgba(163,48,42,.0) 72%)}
+.fogo i:nth-of-type(2){width:40px;height:62px;background:radial-gradient(ellipse at 50% 85%,#fff3d0,#ffcf7a 45%,rgba(233,161,59,0) 75%);animation-duration:.8s}
+.fogo i:nth-of-type(3){width:18px;height:34px;bottom:16px;background:radial-gradient(ellipse at 50% 85%,#fffbe8,#ffe2a8 50%,rgba(255,226,168,0) 80%);animation-duration:.6s}
+.fogo b{position:absolute;left:8px;right:8px;bottom:6px;height:10px;border-radius:2px;background:linear-gradient(90deg,#3a2a20,#5a3a26,#3a2a20);transform:rotate(-4deg)}
+.fogo b+b{transform:rotate(5deg)}
+@keyframes chama{from{transform:translateX(-50%) scale(1,1)}to{transform:translateX(-52%) scale(.94,1.07)}}
+.b-controles .poder{border-color:rgba(255,79,216,.55);color:#ffd0f3}
+.b-controles .poder.pronto{background:var(--neon-2);border-color:var(--neon-2);color:#1a0716;font-weight:bold}
+.b-controles .sep{width:1px;align-self:stretch;background:var(--linha);margin:0 .3rem}
+.b-controles .tec[aria-pressed=true]{background:#3a2a12;border-color:var(--brasa-2);color:#ffe2a8;box-shadow:inset 0 0 0 1px var(--brasa-2)}
+/* ---------- lista de golpes ---------- */
+.lista-golpes{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.7rem}
+.lista-golpes .golpe{display:grid;grid-template-columns:3.2rem 1fr;gap:.9rem;align-items:start;padding:.7rem .8rem;border:1px solid var(--linha);border-radius:3px;background:rgba(0,0,0,.18)}
+.lista-golpes .sinal{font:bold 1.6rem/1 Georgia,'Times New Roman',serif;text-align:center;padding-top:.2rem}
+.lista-golpes b{display:block;color:var(--osso);font-size:1.05rem}
+.lista-golpes small{display:block;color:var(--osso-2);margin:.15rem 0}
+.lista-golpes p{margin:.35rem 0 0;font-size:.95rem}
+.lista-golpes .como{color:var(--brasa-2)}
+.lista-golpes .trancado{opacity:.55}
+.lista-golpes .trancado .sinal{color:var(--osso-3)}
+/* ---------- trilha de lições ---------- */
+.orfeia-diz{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;justify-content:space-between;background:var(--pedra);border:1px solid var(--linha);border-left:3px solid var(--brasa);border-radius:3px;padding:.9rem 1.1rem;margin-bottom:1.4rem}
+.orfeia-diz p{margin:0;color:var(--osso-2);max-width:40em}
+.orfeia-diz p b{color:var(--osso);font-weight:normal}
+.trilha{display:flex;align-items:flex-start;flex-wrap:wrap;row-gap:.6rem;margin:.75rem 0 .3rem}
+.trilha .no{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:none;border:0;padding:0;cursor:pointer;color:var(--osso-2);font-size:.88rem;min-width:4.4rem;line-height:1.2}
+.trilha .no i{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;border:2px solid var(--osso-3);font-style:normal;font-size:1.02rem;color:var(--osso-3);background:var(--noite)}
+.trilha .no:hover:not(:disabled) i{border-color:var(--osso-2)}
+.trilha .no.feito i{background:var(--brasa);border-color:var(--brasa);color:#1d1307}
+.trilha .no.prox{color:var(--osso)}
+.trilha .no.prox i{border-color:var(--brasa-2);color:var(--brasa-2);box-shadow:0 0 0 4px rgba(233,161,59,.16)}
+.trilha .no.luta i{border-radius:3px;transform:rotate(45deg);width:2.15rem;height:2.15rem;margin:.18rem 0}
+.trilha .no.luta i span{transform:rotate(-45deg)}
+.trilha .no:disabled{cursor:default;opacity:.5}
+.trilha .elo{flex:none;width:1.5rem;height:2px;background:var(--osso-3);margin-top:1.25rem;opacity:.6}
+.trilha .elo.feito{background:var(--brasa);opacity:1}
+.cap .teoria{background:none;border:0;padding:0;color:var(--osso-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:.92rem}
+.cap .teoria:hover{color:var(--osso)}
+
+/* ---------- exercício ---------- */
+.ex{width:min(820px,94vw);margin:0 auto;padding:1rem 0 8.5rem}
+.ex-topo{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;margin-bottom:.7rem}
+.ex-titulo{color:var(--osso-2);font-size:.95rem;text-align:center;line-height:1.3}
+.ex-vidas{font-size:1.35rem;letter-spacing:.06em;color:var(--sangue-2);white-space:nowrap}
+.ex-vidas .perdida{color:var(--osso-3);opacity:.45}
+.ex-vidas .cai{display:inline-block;animation:cai .55s ease-out}
+@keyframes cai{0%{transform:scale(1.7);color:var(--sangue-2);opacity:1}100%{transform:scale(1)}}
+.ex-cena{border:1px solid var(--linha);border-radius:3px;overflow:hidden;background:#120e16}
+.ex-cena canvas{display:block;width:100%;height:auto}
+.ex-cena.treme{animation:treme .32s linear}
+@keyframes treme{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+.ex-corpo{padding:1.3rem 0 0}
+.ex-tipo{margin:0 0 .25rem;color:var(--osso-2);font-size:.95rem;min-height:1.4em}
+.ex-corpo h2{margin:0 0 1rem;font-weight:normal;font-size:clamp(1.45rem,3.4vw,2.05rem);line-height:1.2}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem}
+.op{display:flex;align-items:center;gap:.8rem;text-align:left;background:var(--pedra);border:1px solid var(--osso-3);border-radius:4px;padding:.8rem 1rem;cursor:pointer;font-size:1.08rem;color:var(--osso);line-height:1.3}
+.op:hover:not(:disabled){border-color:var(--osso-2)}
+.op kbd{flex:none;font:inherit;font-size:.8rem;color:var(--osso-3);border:1px solid var(--osso-3);border-radius:3px;min-width:1.5rem;text-align:center}
+.op[aria-pressed="true"]{border-color:var(--brasa);background:rgba(233,161,59,.1)}
+.op.certa{border-color:var(--verdete);background:rgba(118,168,147,.16)}
+.op.errada{border-color:var(--sangue-2);background:rgba(163,48,42,.2)}
+.op:disabled{cursor:default}
+.op svg{flex:none;max-width:100%;height:auto}
+.ops.tabs .op{flex-direction:column;align-items:flex-start}
+.ex-ouvir{margin:.2rem 0 1rem}
+.ex-visual{margin:0 0 1.1rem}
+.ex .texto{max-width:none}
+.ex-rodape{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;justify-content:space-between;
+  padding:.9rem max(3vw,calc((100vw - 820px)/2));background:var(--pedra);border-top:1px solid var(--linha)}
+.ex-rodape.bom{background:#1c2622;border-top-color:var(--verdete)}
+.ex-rodape.mau{background:#2c1919;border-top-color:var(--sangue-2)}
+.ex-msg{font-size:1.05rem;max-width:38em;line-height:1.45;min-height:1.45em}
+.ex-rodape.bom .ex-msg{color:#c4e6d7}
+.ex-rodape.mau .ex-msg{color:#f3c4be}
+.ex-msg b{font-weight:normal;color:var(--osso)}
+.ex-acoes{margin-left:auto}
+.pontos.batidas i.acerto{background:var(--verdete);border-color:var(--verdete)}
+.pontos.batidas i.falha{background:var(--sangue);border-color:var(--sangue-2)}
+.pontos.batidas i.vez{box-shadow:0 0 0 3px rgba(233,161,59,.35)}
+.notas-ouvidas{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.notas-ouvidas span{border:1px solid var(--osso-3);border-radius:3px;padding:.1rem .55rem}
+.notas-ouvidas span.ok{border-color:var(--verdete);color:#c4e6d7}
+.notas-ouvidas span.falta{border-color:var(--sangue-2);color:#f3c4be}
+
+/* ---------- fogueira de Orfeia ---------- */
+.lembra{display:grid;grid-template-columns:minmax(9rem,20rem) minmax(6rem,1fr) 3.2rem;gap:.45rem 1rem;align-items:center;margin:.7rem 0 1rem;max-width:44rem}
+.lembra .barra{height:6px;background:var(--pedra-2);border-radius:3px;overflow:hidden}
+.lembra .barra i{display:block;height:100%;background:var(--sangue-2)}
+.lembra .barra i.medio{background:var(--brasa)}
+.lembra .barra i.firme{background:var(--verdete)}
+.lembra .pct{color:var(--osso-2);font-variant-numeric:tabular-nums;text-align:right}
+.acordes-sinf{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .8rem}
+.acordes-sinf span{min-width:2.8rem;text-align:center;border:1px solid var(--osso-3);border-radius:3px;padding:.15rem .45rem}
+.acordes-sinf span.atual{background:var(--brasa);border-color:var(--brasa);color:#1d1307}
+.escuta{max-width:40em;margin-top:.8rem}
+.escuta .medidor{max-width:360px}
+@media (max-width:760px){
+  .ex-topo{grid-template-columns:auto 1fr}
+  .ex-titulo{grid-column:1/-1;grid-row:2;text-align:left}
+  .ex-vidas{justify-self:end}
+  .lembra{grid-template-columns:minmax(0,1fr) 4.5rem 2.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .ex-cena.treme,.ex-vidas .cai{animation:none}
+}
+
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .fog-topo{grid-template-columns:1fr}
+  .b-painel{grid-template-columns:1fr}
+  .ouvido{border-left:0;padding-left:0;border-top:1px solid var(--linha);padding-top:.6rem}
+  .afinador{grid-template-columns:1fr}
+  .cap{grid-template-columns:2.6rem 1fr;gap:.8rem}
+  .cap .num{width:2.6rem;height:2.6rem;font-size:1.1rem}
+  ol.caminho::before{left:1.25rem}
+  .cap .acoes{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){
+  .corda.vibra,.heroi-cordas line.vibra,.anel,.fogo i{animation:none}
+}

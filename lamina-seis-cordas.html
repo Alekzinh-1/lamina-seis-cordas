@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1520">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lâmina">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>A Lâmina de Seis Cordas: luta no ritmo para aprender guitarra</title>
 <style>
 :root{
@@ -4279,6 +4284,20 @@ function inicio(){
   atualizarBotoesMic();
 }
 inicio();
+/* =====================================================================
+   Aplicativo instalável (PWA)
+   Só vale quando o jogo vem de um site (https ou localhost): aí ele ganha ícone,
+   abre em tela cheia e guarda uma cópia para jogar sem internet.
+   Aberto como arquivo no computador, nada disso é carregado e o jogo segue igual.
+   ===================================================================== */
+(function aplicativo(){
+  const site=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+  if(!site)return;
+  for(const [rel,href] of [['manifest','manifest.webmanifest'],['icon','icones/icone-192.png'],['apple-touch-icon','icones/icone-180.png']]){
+    const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l);
+  }
+  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+})();
 </script>
 </body>
 </html>
