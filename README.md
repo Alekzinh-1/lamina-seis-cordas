@@ -4,7 +4,11 @@ Um RPG de fantasia sombria que ensina violão e guitarra do zero. Você toca as 
 
 ## Como jogar
 
-Abra `lamina-seis-cordas.html` no Chrome ou no Edge e permita o microfone. O jogo é um arquivo só, sem dependências externas, e funciona offline. Sem microfone, dá para jogar pelo teclado.
+Jogue pelo link: https://alekzinh-1.github.io/lamina-seis-cordas/
+
+Abre no computador e no celular (Chrome, Edge ou Safari). Permita o microfone quando o navegador pedir. Sem microfone, dá para jogar pelo teclado.
+
+Também dá para baixar `lamina-seis-cordas.html` e abrir direto no Chrome ou no Edge do computador: o jogo é um arquivo só, sem dependências externas, e funciona offline.
 
 ## O que tem aqui
 
