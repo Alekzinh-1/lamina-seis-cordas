@@ -336,6 +336,63 @@ input[type=range]{accent-color:var(--brasa);width:min(320px,80vw)}
 @media (prefers-reduced-motion:reduce){
   .corda.vibra,.heroi-cordas line.vibra,.anel,.fogo i{animation:none}
 }
+
+/* ---------- luta e lição numa tela só (telas deitadas) ----------
+   Em telas mais largas que altas, a luta vira uma grade da altura da janela:
+   arena à esquerda, instruções à direita e o braço embaixo, tudo visível ao mesmo tempo.
+   A arena cresce ou encolhe com a altura que sobra depois do braço.
+   Telas em pé (celular na vertical) continuam com o layout de rolar. */
+@media (min-width:700px) and (min-aspect-ratio:5/4){
+  #batalha{--alto:100vh;--braco-h:clamp(132px,30vh,230px);--fixo:118px;
+    --arena-h:calc(var(--alto) - var(--braco-h) - var(--fixo))}
+  @supports (height:100dvh){#batalha{--alto:100dvh}}
+  #batalha.ativa{display:grid;height:var(--alto);overflow:hidden;
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto auto;
+    grid-template-areas:"topo topo" "jogo painel" "ctrl ctrl" "braco braco"}
+  .b-topo{grid-area:topo;padding:.4rem 1rem}
+  .luta-jogo{grid-area:jogo;align-self:start;margin:.5rem 0 0 1rem;
+    width:clamp(240px,calc(var(--arena-h) * 1.778),64vw)}
+  .b-painel{grid-area:painel;grid-template-columns:1fr;align-content:start;gap:.7rem;
+    padding:.5rem 1rem .3rem 1.2rem;min-height:0;overflow-y:auto}
+  #b-prompt{font-size:clamp(1.1rem,1.9vw,1.6rem)}
+  #b-sub{font-size:.95rem}
+  .ouvido{border-left:0;padding-left:0;border-top:1px solid var(--linha);padding-top:.5rem}
+  .b-controles{grid-area:ctrl;padding:.35rem 1rem}
+  .b-braco{grid-area:braco;padding:0 1rem .5rem}
+  .b-braco svg.braco{height:var(--braco-h);width:100%}
+
+  /* lição: a cena encolhe com a altura da janela em vez de empurrar o braço para baixo */
+  .ex-cena canvas{height:clamp(84px,20vh,192px);object-fit:contain}
+  .ex-corpo{padding-top:.8rem}
+  .ex-corpo h2{margin-bottom:.6rem}
+  /* lição de montar acorde: o diagrama fica ao lado do braço, não em cima */
+  #x-area:has(> .cartas + .braco-box){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-items:center}
+  #x-area:has(> .cartas + .braco-box) > :not(.cartas):not(.braco-box){grid-column:1/-1}
+  #x-area:has(> .cartas + .braco-box) > .cartas{margin:0}
+  #x-area:has(> .cartas + .braco-box) .carta{padding:.4rem .6rem .5rem}
+  #x-area:has(> .cartas + .braco-box) .carta svg{height:clamp(100px,24vh,170px);width:auto}
+  #x-area:has(> .cartas + .braco-box) svg.braco{min-width:0}
+}
+/* telas baixas (celular deitado): os botões sobem para a coluna da direita e liberam altura para a arena */
+@media (min-width:700px) and (min-aspect-ratio:5/4) and (max-height:520px){
+  #batalha{--fixo:56px}
+  #batalha.ativa{grid-template-areas:"topo topo" "jogo painel" "jogo ctrl" "braco braco"}
+  .b-topo{padding:.25rem 1rem;font-size:.85rem}
+  .b-topo .btn.mini{padding:.2rem .7rem}
+  .luta-jogo{margin-top:.35rem}
+  .b-controles{padding:.3rem 1rem .3rem 1.2rem;gap:.35rem}
+  .b-controles .ajuda-forma{display:none}
+  .b-braco{padding-top:.35rem}
+  /* a dica do acorde vai para o lado do texto, senão some embaixo da coluna baixa */
+  .b-painel{padding-top:.35rem}
+  .b-painel > div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.8rem;align-items:start}
+  #b-prompt{grid-column:1;grid-row:1;font-size:1.05rem}
+  #b-sub{grid-column:1;grid-row:2;font-size:.85rem;line-height:1.3;margin:.15rem 0 .2rem}
+  #b-retorno{grid-column:1;grid-row:3;font-size:.9rem;min-height:1.3em}
+  #b-visual{grid-column:2;grid-row:1 / span 3}
+  #b-visual svg{height:clamp(70px,calc(var(--alto) - var(--braco-h) - 150px),118px);width:auto}
+}
 </style>
 </head>
 <body>
@@ -1588,7 +1645,7 @@ const Arena={jogo:null,cena:null,pronta:false,tAnim:0,paraAte:0,lentoAte:0,
       create(){self.cena=this;self.montar(this);self.pronta=true;if(self.aoPronto){const f=self.aoPronto;self.aoPronto=null;f();}}
       update(){self.quadro(this);}
     }
-    this.jogo=new Phaser.Game({type:Phaser.AUTO,parent:'luta-jogo',width:W_ARENA,height:H_ARENA,pixelArt:true,roundPixels:true,backgroundColor:'#120e16',
+    this.jogo=new Phaser.Game({type:Phaser.AUTO,parent:'luta-jogo',width:W_ARENA,height:H_ARENA,pixelArt:true,roundPixels:true,backgroundColor:'#120e16',transparent:typeof MODO_PIXEL!=='undefined',
       scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_HORIZONTALLY},audio:{noAudio:true},banner:false,scene:[CenaArena]});
   },
   quando(f){if(this.pronta)f();else this.aoPronto=f;},
@@ -4292,7 +4349,8 @@ inicio();
    ===================================================================== */
 (function aplicativo(){
   const site=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
-  if(!site)return;
+  // o protótipo em pixel art não vira aplicativo: não registra o service worker do jogo
+  if(!site||typeof MODO_PIXEL!=='undefined')return;
   for(const [rel,href] of [['manifest','manifest.webmanifest'],['icon','icones/icone-192.png'],['apple-touch-icon','icones/icone-180.png']]){
     const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l);
   }
